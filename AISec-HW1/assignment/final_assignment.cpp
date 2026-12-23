@@ -14,7 +14,7 @@ const double TOL = 0.0001;
 int main() {
     // 난수를 생성할 객체를 초기화, random_device 로 초기 시드 설정, 평문 입력 데이터를 무작위로 생성하기 위한 목적
     mt19937 gen(random_device{}());
-    // -1 이상 1 미만 실수 uniform distribution 설정, 복소수의 실수부와 허수부를 생성하기 위한 균등분포 설정
+    // -1 이상 1 미만 실수 uniform distribution 설정, 복소수의 실수부와 허수부를 생성하기 위한 균등분포 설정 - week2 p12
     uniform_real_distribution<double> dist(-1.0, 1.0);
 
     // 복소수 CKKS 파라미터 설정, RNS 는 여러 모듈러에 대한 나머지를 이용한 수 표현방식을 말한다 - Week3 p17
