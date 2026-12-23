@@ -17,13 +17,13 @@ int main() {
     // -1 이상 1 미만 실수 uniform distribution 설정, 복소수의 실수부와 허수부를 생성하기 위한 균등분포 설정 - week2 p12
     uniform_real_distribution<double> dist(-1.0, 1.0);
 
-    // 복소수 CKKS 파라미터 설정, RNS 는 여러 모듈러에 대한 나머지를 이용한 수 표현방식을 말한다 - Week3 p17
+    // 복소수 CKKS 파라미터 객체 선언, RNS 는 여러 모듈러에 대한 나머지를 이용한 수 표현방식을 말한다 - Week3 p17
     CCParams<CryptoContextCKKSRNS> parameters;
     // 다항식 환의 차원 설정, X^N + 1 에서 N - week2 p27, week4 p14
     parameters.SetRingDim(RING_DIM);
     // 모듈러스 체인 구성에 필요한 최대 곱셈 깊이를 지정한다. 최대 깊이가 2 - week3 p30
     parameters.SetMultiplicativeDepth(2);
-    // scaling factor 약 2^40, 근사 연산의 정밀도 확보하기 위한 설정 - week3 p16
+    // scaling factor 약 2^40, 근사 연산의 정밀도 확보하기 위한 설정 - week3 p18
     parameters.SetScalingModSize(40);
     // 데이터 타입 복소수로 설정. 허수부를 유지하고 켤레 연산 수행하려고 함 - week4 p14
     parameters.SetCKKSDataType(COMPLEX);
@@ -44,7 +44,7 @@ int main() {
     // secretKey 이용해서 회전 연산 위해 eval key 를 생성, 한칸 회전키만 사용해도 되지만 좌우 1-5칸 상황에 대해 회전키를 각각 생성하는 코드 (메모리를 더 쓰는대신 연산속도에서 이득) - week4 p25
     cc->EvalRotateKeyGen(kp.secretKey, {1, 2, 3, 4, 5, -1, -2, -3, -4, -5});
 
-    // X^(2N-1) = X^(-1) = -X^(N-1) 이다. 켤레 연산에 사용할 치환 인덱스 계산 - week4 p21
+    // X^(2N-1) = X^(-1) = -X^(N-1) 이다. 켤레 연산에 사용할 치환 인덱스 계산 - week4 p22
     uint32_t indexConj = 2 * cc->GetRingDimension() - 1;
     // secretKey 이용해서 켤레 연산 위해 eval key 를 생성 - week4 p28
     cc->EvalAutomorphismKeyGen(kp.secretKey, {indexConj});
