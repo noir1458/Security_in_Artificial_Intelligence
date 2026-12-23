@@ -74,14 +74,17 @@ int main() {
 
     // 원본 암호문 ct_x를 복사해 연산 결과를 저장할 ct_res 초기화
     Ciphertext<DCRTPoly> ct_res = ct_x->Clone();
-
-
-
+    // f(x, y)[i] = (x[i] + y[i]) * (x[(i + 2) % n] - conj(y[i]))
+    auto ct_sum = cc->EvalAdd(ct_x, ct_y);
+    auto ct_rot_x = cc->EvalRotate(ct_x, 2);
+    auto ct_conj_y = cc->EvalAutomorphism(ct_y, indexConj, conjKeyMap);
+    auto ct_diff = cc->EvalSub(ct_rot_x, ct_conj_y);
+    ct_res = cc->EvalMult(ct_sum, ct_diff);
 
     vector<complex<double>> expected(n);
-
-
-
+    for (uint32_t i = 0; i < n; i++) {
+        expected[i] = (x[i] + y[i]) * (x[(i + 2) % n] - std::conj(y[i]));
+    }
 
     Plaintext pt_res;
     cc->Decrypt(kp.secretKey, ct_res, &pt_res);
